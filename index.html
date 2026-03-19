@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그래퍼스 행사 촬영 체크리스트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1269a8;
+    --blue-dark: #0d4f80;
+    --blue-light: rgba(18,105,168,0.08);
+    --blue-mid: rgba(18,105,168,0.2);
+    --ink: #1a1a2e;
+    --paper: #ffffff;
+    --mid: #5a6a7a;
+    --light: #e8f0f7;
+    --border: rgba(18,105,168,0.2);
+    --done: #1269a8;
+    --done-bg: rgba(18,105,168,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 800px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* 헤더 */
+  .header {
+    border-top: 3px solid var(--blue);
+    padding: 28px 0 24px;
+    margin-bottom: 12px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .logo {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.5px;
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--mid);
+    margin-top: 8px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .header-divider { border: none; border-top: 3px solid var(--blue); margin-top: 20px; }
+
+  /* 사고 흐름 */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin: 24px 0 32px;
+    background: var(--blue);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+  .flow-item {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flow-item span { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 300; }
+  .flow-arrow { color: rgba(255,255,255,0.5); font-size: 14px; margin: 0 8px; }
+  .flow-label { font-size: 10px; color: rgba(255,255,255,0.4); margin-left: 16px; font-weight: 300; }
+
+  /* 촬영 정보 */
+  .info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 32px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--blue-light);
+  }
+  @media (max-width: 560px) { .info-section { grid-template-columns: 1fr; } }
+  .info-field { display: flex; flex-direction: column; gap: 5px; }
+  .info-label { font-size: 10px; font-weight: 500; color: var(--blue); letter-spacing: 1px; }
+  .info-input {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 4px 0;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .info-input::placeholder { color: rgba(90,106,122,0.4); font-weight: 300; font-size: 13px; }
+  .info-input:focus { border-bottom-color: var(--blue); }
+
+  /* 진행 바 */
+  .progress-wrap { margin-bottom: 32px; }
+  .progress-bar { height: 4px; background: var(--light); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 2px; transition: width 0.35s ease; width: 0%; }
+  .progress-text { font-size: 11px; color: var(--mid); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* 섹션 */
+  .section { margin-bottom: 36px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--blue);
+  }
+  .section-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+    min-width: 28px;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-badge {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--blue);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .section-badge.warn { background: #c0392b; }
+
+  /* 체크 아이템 */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 8px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 3px;
+  }
+  .item:hover { background: var(--blue-light); }
+  .item:last-child { border-bottom: none; }
+  .item.checked { background: var(--done-bg); }
+
+  .checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .item.checked .checkbox { background: var(--done); border-color: var(--done); }
+  .item.checked .checkbox::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+
+  .item-content { flex: 1; }
+  .item-title { font-size: 13px; font-weight: 500; line-height: 1.4; transition: color 0.2s; }
+  .item.checked .item-title { color: var(--mid); text-decoration: line-through; text-decoration-color: rgba(90,106,122,0.4); }
+  .item-desc { font-size: 11px; color: var(--mid); margin-top: 2px; font-weight: 300; line-height: 1.5; }
+  .item.checked .item-desc { color: rgba(90,106,122,0.4); }
+
+  /* 구도 크기 */
+  .size-section { margin-bottom: 28px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .size-header {
+    background: var(--blue);
+    color: white;
+    padding: 12px 18px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .size-header span { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 300; }
+  .size-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+  @media (max-width: 480px) { .size-items { grid-template-columns: repeat(2, 1fr); } }
+  .size-item { background: white; padding: 14px 12px; text-align: center; cursor: pointer; transition: background 0.2s; }
+  .size-item:hover { background: var(--blue-light); }
+  .size-item.checked { background: var(--done-bg); }
+  .size-icon { font-size: 18px; margin-bottom: 6px; display: block; transition: opacity 0.2s; }
+  .size-item.checked .size-icon { opacity: 0.4; }
+  .size-name { font-size: 12px; font-weight: 700; display: block; margin-bottom: 2px; transition: color 0.2s; }
+  .size-item.checked .size-name { color: var(--mid); }
+  .size-desc { font-size: 10px; color: var(--mid); font-weight: 300; }
+
+  /* 현장 경고 */
+  .warning { background: rgba(192,57,43,0.05); border: 1px solid rgba(192,57,43,0.25); border-radius: 4px; padding: 18px 20px; margin-bottom: 28px; }
+  .warning-title { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 700; color: #c0392b; margin-bottom: 12px; }
+  .warning-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) { .warning-list { grid-template-columns: 1fr; } }
+  .warning-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .w-check {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(192,57,43,0.4);
+    border-radius: 3px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .warning-item.checked .w-check { background: #1269a8; border-color: #1269a8; }
+  .warning-item.checked .w-check::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+  .w-text { font-size: 12px; font-weight: 500; color: var(--ink); transition: color 0.2s; }
+  .warning-item.checked .w-text { color: var(--mid); text-decoration: line-through; }
+
+  /* 버튼 */
+  .actions { display: flex; gap: 10px; justify-content: center; margin-top: 36px; }
+  .btn { padding: 10px 28px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; cursor: pointer; border-radius: 3px; transition: all 0.2s; font-weight: 500; }
+  .btn-reset { background: transparent; border: 1px solid var(--mid); color: var(--mid); }
+  .btn-reset:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-all { background: var(--blue); border: 1px solid var(--blue); color: white; }
+  .btn-all:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+
+  /* 모달 */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: white;
+    border: 2px solid var(--blue);
+    border-radius: 4px;
+    padding: 28px 32px;
+    max-width: 320px;
+    width: 90%;
+    text-align: center;
+  }
+  .modal-title { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .modal-desc { font-size: 12px; color: var(--mid); margin-bottom: 24px; line-height: 1.6; }
+  .modal-buttons { display: flex; gap: 10px; justify-content: center; }
+  .modal-btn { padding: 9px 24px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .modal-btn-cancel { background: transparent; border: 1px solid var(--mid); color: var(--mid); }
+  .modal-btn-cancel:hover { border-color: var(--ink); color: var(--ink); }
+  .modal-btn-confirm { background: var(--blue); border: 1px solid var(--blue); color: white; }
+  .modal-btn-confirm:hover { background: var(--blue-dark); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <span class="logo">graphers</span>
+    </div>
+    <div class="header-label">행사 촬영 필드 가이드</div>
+    <h1>행사 촬영 베이직</h1>
+    <div class="header-sub">빠뜨리지 말아야 할 최소한의 기준 — 나머지는 작가의 판단으로</div>
+    <hr class="header-divider">
+  </div>
+
+  <div class="info-section">
+    <div class="info-field">
+      <label class="info-label">촬영자</label>
+      <input class="info-input" id="infoName" type="text" placeholder="이름 입력" oninput="saveInfo()">
+    </div>
+    <div class="info-field">
+      <label class="info-label">촬영 날짜</label>
+      <input class="info-input" id="infoDate" type="date" oninput="saveInfo()">
+    </div>
+    <div class="info-field">
+      <label class="info-label">행사명 / 장소</label>
+      <input class="info-input" id="infoPlace" type="text" placeholder="행사명 입력" oninput="saveInfo()">
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-item">시작 <span>행사 전</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">사람 <span>주요 인물</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">과정 <span>진행 순서</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">반응 <span>감정·표정</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">마무리 <span>행사 후</span></div>
+    <div class="flow-label">— 이 흐름이 곧 기록</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text">
+      <span id="progressText">0 / 0 완료</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- 01 시작 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">시작 — 행사 전 세팅</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">현수막 · 간판 · 배너</div>
+        <div class="item-desc">행사명이 확인되는 사진. 나중에 보도자료·홍보에 반드시 필요.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">행사장 전경 — 사람 들어오기 전</div>
+        <div class="item-desc">세팅 완료된 장소 전체. 행사 시작 후엔 다시 찍기 어려움.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">참가자 입장 장면</div>
+        <div class="item-desc">등록 · 접수 · 입장하는 모습. 행사 규모와 분위기를 보여주는 장면.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 주요 인물 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">주요 인물</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">주최자 · 대표 · 귀빈 개인 사진</div>
+        <div class="item-desc">발언 중 또는 공식 자리. 클라이언트가 가장 먼저 찾는 사진.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">주요 인물 + 현수막 또는 무대</div>
+        <div class="item-desc">어느 행사인지 함께 확인되는 사진. 보도용으로 필수.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">연사 · 발표자 발언 장면</div>
+        <div class="item-desc">마이크 잡고 발언하는 순간. 전신과 상반신 모두 확보.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 행사 과정 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">행사 과정</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">무대 · 발표 · 공연 전체 장면</div>
+        <div class="item-desc">행사장 전체가 보이는 넓은 구도. 규모감 전달.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">시상 · 수여 · 악수 장면</div>
+        <div class="item-desc">상패 · 상장 · 트로피가 보이게. 수상자 표정 함께 확보.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">소그룹 활동 · 토론 · 워크숍</div>
+        <div class="item-desc">참가자들이 실제로 활동하는 장면. 현장감 전달.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">청중 · 참가자 전체 장면</div>
+        <div class="item-desc">행사 규모를 보여주는 사진. 좌석이 가득 찬 순간 포착.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 감정 · 반응 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">감정 · 반응</span>
+      <span class="section-badge">MOMENT</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">참가자 표정 클로즈업 — 집중 · 웃음 · 감동</div>
+        <div class="item-desc">행사의 온도를 전달하는 사진. 홍보물에서 가장 많이 쓰임.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">자연스러운 대화 · 네트워킹 장면</div>
+        <div class="item-desc">포즈 없는 캔디드. 행사의 살아있는 분위기 전달.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">박수 치는 장면</div>
+        <div class="item-desc">발표 · 시상 직후. 행사의 열기를 보여주는 상징적 장면.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 마무리 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">마무리</span>
+      <span class="section-badge">MUST</span>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">단체 사진 — 주요 인물 포함</div>
+        <div class="item-desc">행사 마지막의 공식 기념사진. 현수막 앞에서 촬영 권장.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">뒷풀이 · 식사 · 네트워킹</div>
+        <div class="item-desc">공식 행사 후 자연스러운 교류 장면.</div>
+      </div>
+    </div>
+    <div class="item" onclick="toggleItem(this)">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">행사장 마무리 — 정리 중 또는 빈 무대</div>
+        <div class="item-desc">행사가 끝났음을 보여주는 여운 있는 장면.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 구도 크기 -->
+  <div class="size-section">
+    <div class="size-header">
+      구도 크기 — 4가지가 있어야 기록이 완성됩니다
+      <span>촬영 전 확인</span>
+    </div>
+    <div class="size-items">
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🏛️</span>
+        <span class="size-name">넓은 구도</span>
+        <span class="size-desc">행사장 전체</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🧍</span>
+        <span class="size-name">중간 구도</span>
+        <span class="size-desc">인물 + 배경</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">😊</span>
+        <span class="size-name">얼굴 구도</span>
+        <span class="size-desc">표정 클로즈업</span>
+      </div>
+      <div class="size-item" onclick="toggleSize(this)">
+        <span class="size-icon">🔍</span>
+        <span class="size-name">디테일 구도</span>
+        <span class="size-desc">소품·현판</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 현장 경고 -->
+  <div class="warning">
+    <div class="warning-title">촬영 끝내기 전 반드시 확인 — 클라이언트 컴플레인 포인트</div>
+    <div class="warning-list">
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">현수막 + 주요 인물 동시 인식</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">단체 사진</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">시상 · 수여 장면</span>
+      </div>
+      <div class="warning-item" onclick="toggleWarning(this)">
+        <div class="w-check"></div><span class="w-text">행사 전경 (사람 들어오기 전)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-reset" onclick="confirmReset()">초기화</button>
+    <button class="btn btn-all" onclick="checkAll()">전체 완료</button>
+  </div>
+
+</div>
+
+<!-- 모달 -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <div class="modal-title">초기화할까요?</div>
+    <div class="modal-desc">모든 체크와 촬영 정보가<br>삭제됩니다.</div>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal()">취소</button>
+      <button class="modal-btn modal-btn-confirm" onclick="doReset()">초기화</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'graphers-event-v1';
+
+  function save() {
+    const state = {
+      items: [...document.querySelectorAll('.item')].map(el => el.classList.contains('checked')),
+      sizes: [...document.querySelectorAll('.size-item')].map(el => el.classList.contains('checked')),
+      warnings: [...document.querySelectorAll('.warning-item')].map(el => el.classList.contains('checked'))
+    };
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+
+  function saveInfo() {
+    const info = {
+      name: document.getElementById('infoName').value,
+      date: document.getElementById('infoDate').value,
+      place: document.getElementById('infoPlace').value
+    };
+    localStorage.setItem(KEY + '-info', JSON.stringify(info));
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const state = JSON.parse(raw);
+        document.querySelectorAll('.item').forEach((el, i) => {
+          if (state.items?.[i]) el.classList.add('checked');
+        });
+        document.querySelectorAll('.size-item').forEach((el, i) => {
+          if (state.sizes?.[i]) el.classList.add('checked');
+        });
+        document.querySelectorAll('.warning-item').forEach((el, i) => {
+          if (state.warnings?.[i]) el.classList.add('checked');
+        });
+      }
+    } catch(e) {}
+    try {
+      const rawInfo = localStorage.getItem(KEY + '-info');
+      if (rawInfo) {
+        const info = JSON.parse(rawInfo);
+        document.getElementById('infoName').value = info.name || '';
+        document.getElementById('infoDate').value = info.date || '';
+        document.getElementById('infoPlace').value = info.place || '';
+      }
+    } catch(e) {}
+  }
+
+  function toggleItem(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+    save();
+  }
+
+  function toggleSize(el) { el.classList.toggle('checked'); save(); }
+  function toggleWarning(el) { el.classList.toggle('checked'); save(); }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.item');
+    const done = document.querySelectorAll('.item.checked');
+    const pct = Math.round(done.length / all.length * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done.length + ' / ' + all.length + ' 완료';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function confirmReset() {
+    document.getElementById('resetModal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('resetModal').classList.remove('active');
+  }
+  function doReset() {
+    document.querySelectorAll('.item.checked, .size-item.checked, .warning-item.checked')
+      .forEach(el => el.classList.remove('checked'));
+    document.getElementById('infoName').value = '';
+    document.getElementById('infoDate').value = '';
+    document.getElementById('infoPlace').value = '';
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY + '-info');
+    updateProgress();
+    closeModal();
+  }
+
+  function checkAll() {
+    document.querySelectorAll('.item, .size-item, .warning-item')
+      .forEach(el => el.classList.add('checked'));
+    updateProgress();
+    save();
+  }
+
+  load();
+  updateProgress();
+</script>
+</body>
+</html>
